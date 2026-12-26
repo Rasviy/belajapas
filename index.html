@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BelajarPas — Temukan cara belajarmu</title>
+<style>
+    :root {
+      --ink:#202440;
+      --purple:#6549db;
+      --cream:#fbfaf6;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    body {
+      margin:0;
+      background:var(--cream);
+      color:var(--ink);
+      font-family:Inter,system-ui,sans-serif;
+    }
+
+    button,input {
+      font:inherit;
+    }
+
+    button {
+      cursor:pointer;
+    }
+
+    nav {
+      max-width:1120px;
+      margin:auto;
+      padding:24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo {
+      font-weight:900;
+      font-size:23px;
+      letter-spacing:-1px;
+    }
+
+    .logo span {
+      color:var(--purple);
+    }
+
+    .navlink {
+      color:inherit;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:650;
+    }
+
+    .wrap {
+      max-width:1120px;
+      margin:auto;
+      padding:0 24px;
+    }
+
+    .hero {
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      align-items:center;
+      gap:45px;
+      padding-top:72px;
+      padding-bottom:85px;
+    }
+
+    .eyebrow {
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1.4px;
+      color:var(--purple);
+      text-transform:uppercase;
+    }
+
+    h1 {
+      font-size:clamp(42px,6vw,72px);
+      line-height:1.06;
+      letter-spacing:-3px;
+      margin:18px 0;
+    }
+
+    h1 em {
+      font-style:normal;
+      color:var(--purple);
+    }
+
+    p {
+      color:#696c80;
+      line-height:1.7;
+    }
+
+    .lead {
+      font-size:18px;
+      max-width:520px;
+    }
+
+    .btn {
+      border:0;
+      border-radius:12px;
+      background:var(--purple);
+      color:white;
+      padding:16px 24px;
+      font-weight:750;
+      display:inline-block;
+      text-decoration:none;
+    }
+
+    .btn:hover {
+      background:#5037c4;
+    }
+
+    .note {
+      font-size:13px;
+    }
+
+    .visual {
+      background:#eae5ff;
+      border-radius:34px;
+      padding:36px;
+      min-height:350px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    .paper {
+      background:white;
+      border-radius:22px;
+      padding:28px;
+      width:100%;
+      max-width:330px;
+      box-shadow:0 20px 55px #493c8a22;
+      transform:rotate(3deg);
+    }
+
+    .paper strong {
+      font-size:20px;
+    }
+
+    .chip {
+      display:block;
+      background:#f6f4ff;
+      border-radius:10px;
+      padding:12px;
+      margin-top:12px;
+      font-size:14px;
+    }
+
+    .star {
+      position:absolute;
+      right:20px;
+      top:18px;
+      font-size:42px;
+    }
+
+    .section {
+      padding:65px 0;
+    }
+
+    .center {
+      text-align:center;
+    }
+
+    h2 {
+      font-size:clamp(30px,4vw,42px);
+      letter-spacing:-1.5px;
+      margin:10px 0;
+    }
+
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:35px;
+    }
+
+    .card {
+      background:white;
+      border:1px solid #eeedf3;
+      border-radius:20px;
+      padding:25px;
+    }
+
+    .card .icon {
+      font-size:28px;
+    }
+
+    .card h3 {
+      margin-bottom:5px;
+    }
+
+    .card p {
+      font-size:14px;
+      margin-bottom:0;
+    }
+
+    .quizarea {
+      background:#efedfb;
+      border-radius:32px;
+      padding:48px;
+      margin-bottom:60px;
+    }
+
+    .panel {
+      max-width:650px;
+      margin:28px auto 0;
+      background:white;
+      border-radius:22px;
+      padding:30px;
+      box-shadow:0 12px 40px #4e439015;
+    }
+
+    .progress {
+      height:7px;
+      background:#eeebfb;
+      border-radius:8px;
+      overflow:hidden;
+    }
+
+    .progress span {
+      display:block;
+      height:100%;
+      background:var(--purple);
+      transition:width .2s;
+    }
+
+    .small {
+      font-size:13px;
+      color:#777b90;
+    }
+
+    .question {
+      font-size:23px;
+      line-height:1.3;
+      letter-spacing:-.5px;
+    }
+
+    .choice {
+      display:flex;
+      width:100%;
+      text-align:left;
+      background:#fff;
+      border:1px solid #e5e3ef;
+      border-radius:12px;
+      padding:15px;
+      margin:10px 0;
+      color:var(--ink);
+    }
+
+    .choice:hover,.choice.selected {
+      border-color:var(--purple);
+      background:#f5f2ff;
+    }
+
+    .actions {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-top:24px;
+    }
+
+    .secondary {
+      background:#f2f1f7;
+      color:var(--ink);
+    }
+
+    .secondary:hover {
+      background:#e8e6ef;
+    }
+
+    button:disabled {
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    .field {
+      display:block;
+      font-weight:700;
+      margin:18px 0 8px;
+      font-size:14px;
+    }
+
+    input {
+      border:1px solid #dcdbe5;
+      border-radius:10px;
+      padding:13px;
+      width:100%;
+    }
+
+    .tip {
+      background:#f6f4ff;
+      padding:14px;
+      border-radius:12px;
+      margin:10px 0;
+    }
+
+    .hidden {
+      display:none;
+    }
+
+    footer {
+      border-top:1px solid #e9e7ed;
+      padding:26px 0;
+      font-size:13px;
+    }
+
+    footer .wrap {
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    @media(max-width:700px) {
+      .hero {
+        grid-template-columns:1fr;
+        padding-top:40px;
+      }
+
+      .visual {
+        min-height:260px;
+      }
+
+      .cards {
+        grid-template-columns:1fr;
+      }
+
+      .quizarea {
+        padding:28px 16px;
+      }
+
+      .panel {
+        padding:22px;
+      }
+
+      footer .wrap {
+        display:block;
+      }
+
+    }
+  </style>
+</head>
+<body>
+<nav><div class="logo">Belajar<span>Pas</span>
+</div>
+<a class="navlink" href="#kuis">Coba kuis ↗</a></nav><main><section class="wrap hero"><div>
+<div class="eyebrow"> Kenali cara belajarmu</div>
+<h1>Belajar lebih <em>nyaman</em>, jadi lebih paham.</h1>
+<p class="lead">Setiap orang punya cara favorit untuk belajar. Yuk, temukan pendekatan yang terasa cocok buat kamu lewat kuis singkat!</p>
+</div>
+<div class="visual">
+<div class="paper">
+<div class="eyebrow">Sedikit tentang kamu</div>
+<h3>Kalau belajar hal baru, kamu suka...</h3>
+<div class="chip">🎨 Melihat gambar dan diagram</div>
+<div class="chip">🎧 Mendengarkan penjelasan</div>
+<div class="chip">✨ Mencoba langsung</div>
+<p class="small">Tidak ada jawaban yang salah!</p>
+</div>
+</div></section><section class="wrap section"><div class="center">
+<div class="eyebrow">Sederhana, kok</div>
+<h2>Kenalan dengan cara belajarmu</h2>
+<p>Langkah kecil untuk menemukan inspirasi belajar baru.</p>
+</div>
+<div class="cards">
+<div class="card">
+<div class="icon">💬</div>
+<h3>01. Jawab kuis</h3>
+<p>Pilih jawaban yang paling menggambarkan kebiasaanmu.</p>
+</div>
+<div class="card">
+<div class="icon">📝</div>
+<h3>02. Isi data singkat</h3>
+<p>Masukkan nama dan email sebagai bagian dari simulasi.</p>
+</div>
+<div class="card">
+<div class="icon">🌱</div>
+<h3>03. Temukan idemu</h3>
+<p>Lihat kecenderungan dan tips yang bisa kamu coba.</p>
+</div>
+</div></section><section class="wrap" id="kuis"><div class="quizarea">
+<div class="center">
+<div class="eyebrow">Saatnya mulai</div>
+<h2>Kuis Gaya Belajar</h2>
+<p>Jawab sesuai dirimu. Tidak ada jawaban benar atau salah.</p>
+</div>
+<div class="panel" id="panel"></div>
+</div></section></main><script>
+    
+    const pertanyaan = [
+      ['Saat mempelajari topik baru, kamu lebih suka...', 'Melihat diagram atau gambar', 'Mendengarkan penjelasan', 'Langsung mencoba'],
+      ['Agar mudah mengingat pelajaran, kamu biasanya...', 'Membuat catatan berwarna', 'Mengulanginya dengan suara keras', 'Mempraktikkannya'],
+      ['Saat mencari arah, kamu lebih nyaman...', 'Melihat peta', 'Mendengarkan petunjuk', 'Mencoba mengikuti jalan'],
+      ['Ketika guru menjelaskan, kamu terbantu dengan...', 'Slide dan ilustrasi', 'Cerita dan diskusi', 'Contoh praktik'],
+      ['Saat mempersiapkan ujian, kamu ingin...', 'Membuat rangkuman visual', 'Belajar sambil berdiskusi', 'Mengerjakan latihan soal'],
+      ['Untuk memahami alat baru, kamu memilih...', 'Melihat gambar petunjuk', 'Mendengar penjelasan orang', 'Mencoba alatnya langsung'],
+      ['Kegiatan belajar kelompok yang kamu suka...', 'Membuat poster bersama', 'Bertukar ide lewat obrolan', 'Membuat proyek bersama'],
+      ['Saat mengingat informasi, kamu cenderung...', 'Membayangkan bentuk atau gambar', 'Mengingat kata-kata yang didengar', 'Mengingat pengalaman saat mencoba']
+    ];
+
+    const jenisBelajar = [
+      {
+        nama: 'Visual 🎨',
+        tips: [
+          'Buat peta pikiran atau diagram untuk merangkum materi.',
+          'Gunakan warna dan ilustrasi untuk menandai ide penting.'
+        ]
+      },
+      {
+        nama: 'Auditori 🎧',
+        tips: [
+          'Coba jelaskan kembali materi dengan suara keras.',
+          'Diskusikan materi bersama teman atau dengarkan rekaman.'
+        ]
+      },
+      {
+        nama: 'Kinestetik ✨',
+        tips: [
+          'Coba praktik langsung atau buat proyek kecil.',
+          'Gunakan latihan soal dan beri jeda gerak saat belajar.'
+        ]
+      }
+    ];
+
+    const panel = document.getElementById('panel');
+    let jawaban = Array(pertanyaan.length).fill(null);
+    let langkah = 0;
+
+    function tampilkanPertanyaan() {
+      const soal = pertanyaan[langkah];
+      const pilihanHtml = soal.slice(1).map((pilihan, nomor) => {
+        const terpilih = jawaban[langkah] === nomor ? 'selected' : '';
+        const huruf = String.fromCharCode(65 + nomor);
+        return `<button type="button" class="choice ${terpilih}" data-pilihan="${nomor}">${huruf} &nbsp; ${pilihan}</button>`;
+      }).join('');
+
+      panel.innerHTML = `
+        <div class="small">PERTANYAAN ${langkah + 1} DARI ${pertanyaan.length}</div>
+        <div class="progress"><span style="width: ${(langkah + 1) / pertanyaan.length * 100}%"></span></div>
+        <h3 class="question">${soal[0]}</h3>
+        <div id="choices">${pilihanHtml}</div>
+        <div class="actions">
+          <button class="btn secondary" id="back" ${langkah === 0 ? 'disabled' : ''}>← Kembali</button>
+          <button class="btn" id="next" ${jawaban[langkah] === null ? 'disabled' : ''}>
+            ${langkah === pertanyaan.length - 1 ? 'Lanjut' : 'Berikutnya'} →
+          </button>
+        </div>
+      `;
+
+      panel.querySelectorAll('[data-pilihan]').forEach((tombol) => {
+        tombol.addEventListener('click', () => {
+          jawaban[langkah] = Number(tombol.dataset.pilihan);
+          tampilkanPertanyaan();
+        });
+      });
+
+      document.getElementById('back').addEventListener('click', () => {
+        langkah--;
+        tampilkanPertanyaan();
+      });
+
+      document.getElementById('next').addEventListener('click', () => {
+        langkah++;
+        if (langkah === pertanyaan.length) {
+          tampilkanFormulir();
+        } else {
+          tampilkanPertanyaan();
+        }
+      });
+    }
+
+    function tampilkanFormulir() {
+      panel.innerHTML = `
+        <div class="eyebrow">Satu langkah lagi ✨</div>
+        <h3 class="question">Kenalan dulu, yuk!</h3>
+        <p>Isi nama dan email untuk melihat hasilmu. Data hanya digunakan untuk simulasi dan tidak disimpan atau dikirim.</p>
+        <form id="form">
+          <label class="field" for="nama">Nama</label>
+          <input id="nama" required maxlength="80" placeholder="Nama kamu" autocomplete="name">
+          <label class="field" for="email">Email</label>
+          <input id="email" type="email" required placeholder="nama@email.com" autocomplete="email">
+          <div class="actions">
+            <button type="button" class="btn secondary" id="back">← Kembali</button>
+            <button class="btn">Lihat hasil →</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('back').addEventListener('click', () => {
+        langkah--;
+        tampilkanPertanyaan();
+      });
+
+      document.getElementById('form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const inputNama = document.getElementById('nama');
+        const nama = inputNama.value.trim();
+
+        if (!nama) {
+          inputNama.setCustomValidity('Masukkan nama kamu');
+          inputNama.reportValidity();
+          inputNama.setCustomValidity('');
+          return;
+        }
+
+        tampilkanHasil(nama);
+      });
+    }
+
+    function tampilkanHasil(nama) {
+      
+      const skor = [0, 0, 0];
+      jawaban.forEach((pilihan) => skor[pilihan]++);
+      const skorTertinggi = Math.max(...skor);
+      const kategoriTerpilih = skor
+        .map((nilai, nomor) => nilai === skorTertinggi ? nomor : -1)
+        .filter((nomor) => nomor >= 0);
+
+      const judulHasil = kategoriTerpilih.length > 1
+        ? 'Jawabanmu menunjukkan beberapa kecenderungan yang sama kuat:'
+        : 'Dari jawabanmu, kamu cenderung menyukai pendekatan:';
+
+      const hasilHtml = kategoriTerpilih.map((nomor) => {
+        const kategori = jenisBelajar[nomor];
+        const tipsHtml = kategori.tips.map((tip) => `<div class="tip">✦ ${tip}</div>`).join('');
+        return `<h2>${kategori.nama}</h2>${tipsHtml}`;
+      }).join('');
+
+      panel.innerHTML = `
+        <div class="eyebrow">Hasil kuismu ✨</div>
+        <h3 class="question" id="greeting"></h3>
+        <p>${judulHasil}</p>
+        ${hasilHtml}
+        <p class="small">Ini hanya refleksi sederhana, bukan diagnosis atau label tetap. Kamu bisa mencoba berbagai cara belajar dan menggabungkannya sesuai materi.</p>
+        <button class="btn" id="restart">Ulangi kuis ↻</button>
+      `;
+
+      
+      document.getElementById('greeting').textContent = `Ini hasilmu, ${nama}!`;
+      document.getElementById('restart').addEventListener('click', () => {
+        jawaban = Array(pertanyaan.length).fill(null);
+        langkah = 0;
+        tampilkanPertanyaan();
+      });
+    }
+
+    tampilkanPertanyaan();
+  </script>
+</body>
+</html>
